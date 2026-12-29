@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-title" content="Self Love Home">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<title>Self Love Home</title>
+<meta name="claude:search" content="Self Love Home, a one-page beauty shopping site. Swipe from a cover image through short video slides, each with a button to get the product on Amazon.">
+<style>
+@font-face{font-family:L;src:url(assets/lora.ttf)}
+:root{--bg:#000;--card:#0e0b10;--text:#fbf5f8;--muted:#bcaebd;--line:#ffffff1c;--gold:#dfb96e;--pink:#ef2878;--soft:#ff8ab5}
+[data-theme=light]{--bg:#fff8fa;--card:#fff;--text:#2b1531;--muted:#74627a;--line:#4b1d5a1f;--gold:#9c7428;--soft:#c31664}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,Arial,sans-serif;min-height:100vh}
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid #dfb96e40}
+.bar>div{display:flex;align-items:center;gap:7px;max-width:900px;height:62px;margin:auto;padding:0 12px}
+.brand{display:flex;align-items:center;gap:8px;margin-right:auto;font:600 .98rem L,Georgia,serif;white-space:nowrap}
+.brand img{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--gold)}
+.ctl{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:99px;font:600 .82rem system-ui,sans-serif;cursor:pointer}
+.icon{width:38px;height:38px;flex:none;display:grid;place-items:center;padding:0;border-color:#dfb96e66}
+.icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon:hover{color:var(--soft);border-color:var(--pink)}
+.menu{position:relative}
+.drop{position:absolute;right:0;top:46px;z-index:5;min-width:220px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 18px 40px #000a}
+.drop a{display:block;padding:11px 13px;border-radius:11px;color:var(--text);text-decoration:none}
+.drop a[aria-current=page]{background:#ef287822;color:var(--soft)}
+.hero{max-width:760px;margin:16px auto;padding:30px 20px;text-align:center;border:1px solid #dfb96e55;border-radius:26px;background:radial-gradient(120% 90% at 50% 0,#ef287833,transparent 65%),var(--card);width:calc(100% - 28px)}
+.hero{overflow:hidden;padding-top:0}
+.banner{display:block;width:calc(100% + 40px);height:auto;margin:0 -20px 24px}
+.eyebrow{font-size:.66rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.hero h1{margin:10px 0 8px;font:600 clamp(2rem,8vw,3rem)/1.1 L,Georgia,serif}
+.hero p{margin:0 auto 18px;max-width:460px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chips button{padding:8px 14px}
+[hidden]{display:none!important}
+main{--w:max(260px,min(360px,calc(100vw - 72px),calc((100svh - 300px)*.5625)));position:relative;max-width:1100px;margin:auto;min-height:calc(100svh - 62px);scroll-margin-top:62px}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px calc(50% - var(--w)/2) 10px;align-items:flex-start}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 var(--w);min-height:0;min-width:0;scroll-snap-align:center;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 20px 45px #0005;opacity:.4;transition:opacity .35s}
+.slide.on{opacity:1}
+.media{position:relative;aspect-ratio:9/16;background:linear-gradient(160deg,#3a1a42,#150b1a 60%,#3b1330);display:grid;place-items:center;overflow:hidden}
+.media>img,.media video,.media iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.soon{text-align:center;color:#fbf5f8;padding:20px;font:600 1.5rem/1.3 L,Georgia,serif}
+.soon small{display:block;margin-top:12px;font:600 .68rem system-ui,sans-serif;letter-spacing:.2em;color:#dfb96e;text-transform:uppercase}
+.play{position:absolute;top:calc(50% + 62px);width:68px;height:68px;border-radius:50%;border:0;background:var(--pink);color:#fff;font-size:1.4rem;cursor:pointer;box-shadow:0 10px 30px #0008}.has-thumb .soon{visibility:hidden}.has-thumb .play{top:auto}
+.info{display:flex;flex-direction:column;flex:1;gap:6px;padding:12px 14px 14px;text-align:center}
+.tag{font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h2{margin:0;font:600 1.35rem/1.25 L,Georgia,serif}
+.disc,.note{margin:0;font-size:.72rem;color:var(--muted)}
+.note{color:var(--soft)}
+.btn{display:block;width:100%;margin-top:auto;padding:12px;border:0;border-radius:99px;background:linear-gradient(110deg,var(--pink),#b61f7c);color:#fff;font:700 .95rem system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.strip{display:flex;align-items:center;gap:4px;margin-top:auto;padding-top:2px}
+.strip>button{flex:none;width:22px;height:34px;padding:0;background:none;border:0;color:var(--gold);font-size:1.3rem;cursor:pointer}
+.acts{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.acts::-webkit-scrollbar{display:none}
+.acts>*{flex:0 0 calc(50% - 3px);min-width:0;scroll-snap-align:start;display:grid;place-items:center;padding:10px 4px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--text);font:700 .66rem system-ui,sans-serif;white-space:nowrap;text-decoration:none;cursor:pointer}
+.acts>.shop{border-color:transparent;background:linear-gradient(110deg,var(--pink),#b61f7c);color:#fff}
+.acts>.save{border-color:var(--gold)}
+.sheet{position:fixed;inset:0;z-index:30;display:grid;place-items:end center;background:#000b;padding:14px}
+.panel{width:min(420px,100%);max-height:90svh;overflow:auto;padding:22px;border-radius:24px;background:var(--card);border:1px solid #dfb96e66}
+.panel h3{margin:0 0 6px;font:600 1.3rem L,Georgia,serif}
+.panel p{margin:0 0 14px;font-size:.84rem;color:var(--muted)}
+.panel .btn{margin-top:8px}
+.panel .btn.ghost{background:none;border:1px solid var(--line);color:var(--text)}
+.arrow{position:absolute;top:calc(var(--w)*.7);width:40px;height:40px;padding:0;font-size:1.3rem}
+.prev{left:max(8px,calc(50% - var(--w)/2 - 20px))}.next{right:max(8px,calc(50% - var(--w)/2 - 20px))}.slide:first-child .btn{margin-top:0}.slide:not(:first-child) .media{max-height:max(260px,calc(100svh - 295px))}.arrow:disabled{opacity:0;pointer-events:none}
+.dots{display:flex;justify-content:center;gap:7px}
+.dots button{width:8px;height:8px;border:0;border-radius:9px;padding:0;background:var(--line);cursor:pointer;transition:.3s}
+.dots button.on{width:24px;background:var(--pink)}
+footer{max-width:560px;margin:auto;padding:26px 20px 34px;text-align:center;font-size:.74rem;color:var(--muted)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:379px){.brand span{display:none}}
+/* First card: model background with a button for each insecurity */
+main{--c:max(var(--w),min(380px,calc(100vw - 52px)))}
+.slide.first{flex-basis:var(--c);margin-left:calc((var(--w) - var(--c))/2);background:none;border:0;border-radius:0;box-shadow:none;overflow:visible;gap:10px}
+.cover{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:24px;justify-content:flex-end;height:max(500px,min(720px,calc(100svh - 170px)));padding:0 10px 12px;background:#000 no-repeat top center/100% auto;text-align:center;color:#fff}
+.cover h2{font-size:clamp(1.35rem,6.4vw,1.8rem);line-height:1.15;text-shadow:0 3px 16px #000}
+.cover h2 i{display:block;margin-top:3px;color:#ff8ab5;font-size:.68em;line-height:1.25}
+.cover p{margin:8px 0 10px;font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#dfb96e}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.picks button{position:relative;overflow:hidden;display:flex;align-items:center;gap:7px;min-width:0;min-height:58px;padding:6px 8px;border-radius:20px;border:1.5px solid #ff8ab5aa;background:linear-gradient(135deg,#ef2878,#8c1c77);color:#fff;font:700 .78rem/1.2 system-ui,sans-serif;text-align:left;cursor:pointer;box-shadow:0 8px 20px #ef287855;animation:bob 3s ease-in-out infinite;animation-delay:calc(var(--n)*-.45s);transition:scale .15s,filter .15s}
+.picks b{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;font-size:1.05rem}
+.picks button::after{content:"";position:absolute;top:0;bottom:0;width:36px;left:-60px;transform:skewX(-20deg);background:#ffffff40;animation:shine 4.5s infinite;animation-delay:calc(var(--n)*.3s)}
+.picks button:last-child:nth-child(odd){grid-column:span 2;justify-content:center}
+.picks button:hover{filter:brightness(1.15)}.picks button:active{scale:.94}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@keyframes shine{0%{left:-60px}30%,100%{left:120%}}
+.watch{flex:none;width:100%;padding:14px;border-radius:99px;border:2px solid var(--gold);background:var(--card);color:var(--text);font:700 1rem system-ui,sans-serif;cursor:pointer}
+.band,.sub{width:calc(100% - 28px);max-width:480px;margin:26px auto 0;padding:22px 18px;border:1px solid #dfb96e55;border-radius:24px;background:var(--card);text-align:center}
+.band p,.sub p{margin:0 0 12px;font-size:.9rem;color:var(--muted)}
+.sub h2{margin-bottom:6px}
+.sub input:not([type=checkbox]),.sub select{width:100%;margin-bottom:10px;padding:12px 14px;border-radius:14px;border:1px solid #dfb96e66;background:var(--bg);color:var(--text);font:16px system-ui,sans-serif}
+.sub label{display:flex;gap:8px;margin:2px 0 12px;text-align:left;font-size:.76rem;color:var(--muted)}
+.sub .hp{position:absolute;left:-9999px;width:1px!important}
+.sub output{display:block;margin-top:10px;font-size:.84rem;color:var(--soft)}
+.vid{place-items:center;background:#000e;z-index:40}
+.vbox{display:flex;flex-direction:column;gap:10px;width:min(420px,100%,calc((100svh - 100px)*.5625))}
+.vframe{aspect-ratio:9/16;border-radius:20px;overflow:hidden;border:2px solid var(--gold);background:#000}
+.vframe iframe{width:100%;height:100%;border:0}
+.xbtn{align-self:flex-end;padding:11px 20px;border:2px solid #fff;border-radius:99px;background:var(--pink);color:#fff;font:700 1rem system-ui,sans-serif;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.picks button,.picks button::after{animation:none}}
+</style>
+</head>
+<body>
+<header class="bar"><div>
+  <div class="brand"><img src="assets/logo.png" alt=""><span>Self Love Home</span></div>
+  <div class="menu">
+    <button class="ctl icon" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="drop" id="drop" hidden></nav>
+  </div>
+  <button class="ctl icon" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></button>
+  <button class="ctl icon save-open" aria-label="Save this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.5A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 8 2.5C20 15 12 20 12 20Z"/></svg></button>
+  <button class="ctl icon" id="share" aria-label="Share this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/></svg></button>
+</div></header>
+<section class="hero"><img class="banner" src="assets/banner.jpg" alt="Self Love Home: Watch, Learn, Shop. Beauty and self care tips."><span class="eyebrow">Watch • Learn • Shop</span><h1 id="heading"></h1><p id="intro"></p><div class="chips" id="chips"></div></section>
+<main>
+  <div class="track" id="track" aria-label="Slides"></div>
+  <button class="ctl arrow prev" id="prev" aria-label="Previous">‹</button>
+  <button class="ctl arrow next" id="next" aria-label="Next">›</button>
+  <div class="dots" id="dots"></div>
+</main>
+<section class="band" id="sunband"><p>Finish your routine with daily sun care.</p><button class="btn" id="sunbtn" data-jump>☀️ Get Sunscreen</button></section>
+<section class="sub" id="subscribe"><h2>Get updates</h2><p>New picks and tips, sent to you.</p>
+<form id="subform">
+  <input name="name" placeholder="Your name" autocomplete="name" aria-label="Your name" maxlength="80" required>
+  <input name="email" type="email" placeholder="Email address" autocomplete="email" aria-label="Email address" maxlength="120" required>
+  <select name="app" aria-label="Chat app"><option>WhatsApp</option><option>Telegram</option></select>
+  <input name="contact" placeholder="Number with country code, or @username" aria-label="WhatsApp number or Telegram username" maxlength="60" required>
+  <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <label><input type="checkbox" required> I agree to receive updates from Self Love Home by email or chat. I can ask to be removed at any time.</label>
+  <button class="btn" type="submit">Subscribe</button>
+  <output id="subout" role="status"></output>
+</form></section>
+<footer>As an Amazon Associate I earn from qualifying purchases. Product details, prices and availability may change; please confirm them on Amazon. Products may not suit everyone and are not medical advice.</footer>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="panel">
+  <h3 id="sheetTitle"></h3><p id="sheetText"></p>
+  <button class="btn" id="install">Add to my home screen</button>
+  <button class="btn ghost" id="download">Download offline copy</button>
+  <button class="btn ghost" id="close">Close</button>
+</div></div>
+<div class="sheet vid" id="vid" role="dialog" aria-modal="true" aria-label="Our video" hidden><div class="vbox">
+  <button class="xbtn" id="vclose">✕ Close</button><div class="vframe" id="vframe"></div>
+</div></div>
+<script src="content.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const track = $('track');
+let page, cur = 0;
+
+const ytId = v => (String(v).match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{6,})/) || [])[1];
+// Preview picture: your own "poster" if set, otherwise the one YouTube has for the video
+function poster(s) {
+  const id = ytId(s.video), src = s.poster || (id && `https://i.ytimg.com/vi/${id}/oardefault.jpg`);
+  if (!src) return '';
+  const backup = !s.poster && id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : '';
+  return `<img class="thumb" src="${esc(src)}" alt="" data-backup="${backup}" onload="this.parentNode.classList.add('has-thumb')" onerror="if(this.dataset.backup){this.src=this.dataset.backup;this.dataset.backup=''}else this.remove()">`;
+}
+function slideHTML(s, i) {
+  return `<article class="slide"><div class="media">
+    <div class="soon">${esc(s.title)}<small>${s.video ? 'Watch the video' : 'Video coming soon'}</small></div>
+    ${poster(s)}
+    ${s.video ? `<button class="play" data-i="${i}" aria-label="Play video: ${esc(s.title)}">▶</button>` : ''}
+    </div><div class="info"><span class="tag">${s.bonus ? 'Bonus' : esc(page.category)} · ${esc(s.product)}</span>
+    <h2>${esc(s.title)}</h2>
+    <p class="disc">Affiliate link: as an Amazon Associate I earn from qualifying purchases, at no extra cost to you.</p>
+    ${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}
+    <div class="strip"><button data-strip="-1" aria-label="Previous buttons">‹</button><div class="acts">
+    <button data-go="${i + 1 < page.slides.length ? i + 2 : 1}">See more</button>
+    <a class="shop" href="${esc(s.link)}" target="_blank" rel="sponsored nofollow noopener">Shop Product</a>
+    <button class="save save-open">Save this page</button>${s.sunscreen && page.slides.some(x => x.bonus) ? `
+    <button class="save" data-go="${page.slides.findIndex(x => x.bonus) + 1}">Get a Sunscreen</button>` : ''}
+    </div><button data-strip="1" aria-label="More buttons">›</button></div></div></article>`;
+}
+function render() {
+  page = PAGES.find(p => p.id === location.hash.slice(1)) || PAGES[0];
+  const main6 = page.slides.filter(x => !x.bonus), sun = page.slides.findIndex(x => x.bonus) + 1;
+  track.innerHTML = `<div class="slide first"><article class="cover" style="background-image:url('${esc(page.cover)}')">
+    <h2>${esc(String(page.headline).replace('{n}', main6.length))}<i>${esc(page.tagline)}</i></h2><p>Tap to explore</p>
+    <nav class="picks" aria-label="Choose a topic">${main6.map((x, i) => `<button data-go="${i + 1}" style="--n:${i}"><b aria-hidden="true">${esc(x.icon || '✨')}</b>${esc(x.title)}</button>`).join('')}</nav></article>${page.ad ? '<button class="watch" id="watch">▶ Watch our video</button>' : ''}</div>`
+    + page.slides.map(slideHTML).join('');
+  $('sunband').hidden = !sun; $('sunbtn').dataset.go = sun;
+  $('dots').innerHTML = [...track.children].map((_, i) => `<button data-go="${i}" aria-label="Slide ${i + 1}"></button>`).join('');
+  $('heading').textContent = page.heading || page.menu;
+  $('intro').textContent = page.intro || '';
+  $('chips').innerHTML = main6.map((s, i) => `<button class="ctl" data-go="${i + 1}" data-jump>${esc(s.title)}</button>`).join('');
+  $('drop').innerHTML = PAGES.map(p => `<a href="#${p.id}" ${p === page ? 'aria-current="page"' : ''}>${esc(p.menu)}</a>`).join('');
+  track.scrollLeft = 0; cur = -1; update();
+}
+function go(i) {
+  const el = track.children[Math.max(0, Math.min(i, track.children.length - 1))];
+  track.scrollTo({left: el.offsetLeft - (track.clientWidth - el.offsetWidth) / 2, behavior: 'smooth'});
+}
+function stopVideos() {
+  track.querySelectorAll('.player').forEach(p => p.remove());
+}
+function update() {
+  const mid = track.scrollLeft + track.clientWidth / 2;
+  const slides = [...track.children];
+  let best = 0;
+  slides.forEach((s, i) => { if (Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid) < Math.abs(slides[best].offsetLeft + slides[best].offsetWidth / 2 - mid)) best = i; });
+  if (best === cur) return;
+  cur = best; stopVideos();
+  slides.forEach((s, i) => { s.classList.toggle('on', i === cur); s.inert = false; });
+  [...$('dots').children].forEach((d, i) => d.classList.toggle('on', i === cur));
+  $('prev').disabled = cur === 0; $('next').disabled = cur === slides.length - 1;
+}
+function play(btn) {
+  stopVideos();
+  const src = page.slides[btn.dataset.i].video;
+  const yt = ytId(src);
+  const el = document.createElement(yt ? 'iframe' : 'video');
+  el.className = 'player';
+  el.src = yt ? `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&playsinline=1&rel=0` : src;
+  if (yt) { el.allow = 'autoplay; encrypted-media'; el.allowFullscreen = true; }
+  else { el.controls = el.autoplay = el.playsInline = true; }
+  btn.parentNode.append(el);
+}
+track.addEventListener('scroll', update, {passive: true});
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'), p = e.target.closest('.play');
+  const st = e.target.closest('[data-strip]');
+  if (st) st.parentNode.querySelector('.acts').scrollBy({left: st.dataset.strip * 130, behavior: 'smooth'});
+  if (e.target.closest('.save-open')) openSheet();
+  if (g && g.hasAttribute('data-jump')) focusMain('smooth');
+  if (g) go(+g.dataset.go);
+  if (p) play(p);
+  const open = !!e.target.closest('#menuBtn') && $('drop').hidden;
+  $('drop').hidden = !open; $('menuBtn').setAttribute('aria-expanded', open);
+});
+$('prev').onclick = () => go(cur - 1);
+$('next').onclick = () => go(cur + 1);
+document.addEventListener('keydown', e => { if (e.target.closest('input,select') || !$('vid').hidden) return; if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+$('theme').onclick = () => {
+  const d = document.documentElement.dataset;
+  d.theme = d.theme === 'light' ? 'dark' : 'light';
+  try { localStorage.setItem('slh-mode', d.theme); } catch {}
+};
+try { document.documentElement.dataset.theme = localStorage.getItem('slh-mode') || 'dark'; } catch {}
+
+/* Save, install, offline copy, share */
+const preview = window.self !== window.top;
+let installPrompt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; });
+function openSheet(title = 'Save this page', text = 'Keep it on your phone or computer and come back any time.') {
+  $('sheetTitle').textContent = title; $('sheetText').textContent = text;
+  $('install').hidden = $('download').hidden = !!window.OFFLINE || title !== 'Save this page';
+  $('sheet').hidden = false;
+}
+$('close').onclick = () => $('sheet').hidden = true;
+$('sheet').onclick = e => { if (e.target === $('sheet')) $('sheet').hidden = true; };
+$('install').onclick = async () => {
+  if (installPrompt) { installPrompt.prompt(); installPrompt = null; $('sheet').hidden = true; return; }
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  $('sheetText').textContent = preview ? 'This works on your live website, not in this preview.'
+    : ios ? 'iPhone or iPad: tap the Share button in your browser, then "Add to Home Screen".'
+    : 'Open your browser menu, then choose "Add to Home screen", "Install app" or "Bookmark".';
+};
+const dataURL = async path => {
+  const res = await fetch(path); if (!res.ok) throw new Error(path);
+  const blob = await res.blob();
+  return new Promise(done => { const f = new FileReader(); f.onload = () => done(f.result); f.readAsDataURL(blob); });
+};
+$('download').onclick = async () => {
+  if (preview) { $('sheetText').textContent = 'Downloading works on your live website, not in this preview.'; return; }
+  try {
+    const read = async path => { const r = await fetch(path); if (!r.ok) throw new Error(path); return r.text(); };
+    let html = await read('index.html'), js = await read('content.js');
+    const tag = '<scr' + 'ipt src="content.js"></scr' + 'ipt>';
+    html = html.replace(tag, () => '<scr' + 'ipt>window.OFFLINE=true;\n' + js + '</scr' + 'ipt>');
+    const files = new Set(['assets/logo.png', 'assets/lora.ttf', 'assets/banner.jpg', ...PAGES.map(p => p.cover)]);
+    for (const f of files) { const u = await dataURL(f); html = html.split(f).join(u); }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([html], {type: 'text/html'}));
+    a.download = 'Self-Love-Home.html'; a.click();
+    $('sheetText').textContent = 'Downloaded. Open it from your Downloads or Files. Videos and Amazon need internet.';
+  } catch { $('sheetText').textContent = 'The download did not work. Check your connection and try again.'; }
+};
+$('share').onclick = async () => {
+  const url = location.href;
+  try { if (navigator.share) { await navigator.share({title: document.title, url}); return; } }
+  catch (e) { if (e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(url); openSheet('Link copied', 'Paste it wherever you want to share it.'); }
+  catch { openSheet('Share this page', url); }
+};
+if ('serviceWorker' in navigator && location.protocol === 'https:' && !preview && !window.OFFLINE)
+  navigator.serviceWorker.register('service-worker.js').catch(() => {});
+
+/* Pop-up video */
+function closeVideo() { $('vid').hidden = true; $('vframe').innerHTML = ''; document.body.style.overflow = ''; }
+document.addEventListener('click', e => {
+  if (e.target.closest('#watch')) {
+    stopVideos();
+    $('vframe').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${ytId(page.ad)}?autoplay=1&playsinline=1&rel=0" title="Self Love Home video" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
+    $('vid').hidden = false; document.body.style.overflow = 'hidden'; $('vclose').focus();
+  }
+  if (e.target.id === 'vclose' || e.target.id === 'vid') closeVideo();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeVideo(); });
+
+/* Sign-up: saves the details to your Supabase table */
+$('subform').onsubmit = async e => {
+  e.preventDefault();
+  const f = e.target, out = $('subout'), btn = f.querySelector('.btn');
+  if (!window.SUPABASE_URL || !window.SUPABASE_KEY) { out.textContent = 'Sign-up is not open yet. Please check back soon.'; return; }
+  const {website, ...row} = Object.fromEntries(new FormData(f));
+  if (website) return; // spam trap
+  btn.disabled = true; out.textContent = 'Sending…';
+  try {
+    const r = await fetch(SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/subscribers', {
+      method: 'POST',
+      headers: {apikey: SUPABASE_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal'},
+      body: JSON.stringify(row)
+    });
+    if (!r.ok) throw 0;
+    f.reset(); out.textContent = 'Thank you, you are subscribed.';
+  } catch { out.textContent = 'That did not go through. Please try again.'; }
+  btn.disabled = false;
+};
+
+/* Open on the slides; the banner is above and the small print below */
+function focusMain(behavior = 'instant') { document.querySelector('main').scrollIntoView({behavior}); }
+history.scrollRestoration = 'manual';
+addEventListener('hashchange', () => { render(); focusMain(); });
+render(); focusMain();
+document.fonts.ready.then(() => focusMain());
+</script>
+</body>
+</html>
