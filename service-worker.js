@@ -1,5 +1,5 @@
 // Network first, so changes show at once; saved copy is used when offline.
-const CACHE = 'slh-v13';
+const CACHE = 'slh-v14';
 const FILES = ['./', 'index.html', 'content.js', 'manifest.webmanifest', 'assets/logo.png', 'assets/icon-512.png', 'assets/lora.ttf', 'assets/lovely.jpg', 'assets/banner.jpg'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
